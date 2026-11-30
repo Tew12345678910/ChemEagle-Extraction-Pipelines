@@ -1,0 +1,24 @@
+.env.local
+.venv/
+__pycache__/
+*.py[cod]
+
+# local editing backups
+*.bak
+*.orig
+
+# model weights and their download cache (fetched separately, far over GitHub's limit)
+*.ckpt
+*.pth
+*.safetensors
+.cache/
+cre_models_v0.1/
+Tesseract-OCR/
+
+# runtime scratch: debug dumps, temp inputs, benchmark run directories
+tmp/
+output/
+unparsable_json/
+py2opsin_temp_input.txt
+outputs_new_smoke/
+e2e_compare/

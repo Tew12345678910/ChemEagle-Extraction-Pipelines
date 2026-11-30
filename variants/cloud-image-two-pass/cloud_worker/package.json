@@ -1,0 +1,14 @@
+{
+  "name": "chemeagle-cloud-worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "deploy": "uv run pywrangler deploy",
+    "dev": "uv run pywrangler dev",
+    "test": "uv run pytest",
+    "check": "uv run ruff check src tests && uv run pytest"
+  },
+  "devDependencies": {
+    "wrangler": "^4.136.1"
+  }
+}

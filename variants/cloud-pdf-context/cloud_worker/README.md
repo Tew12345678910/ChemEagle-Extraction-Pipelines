@@ -1,0 +1,142 @@
+This is a historical source snapshot. Configure your own Worker bindings and environment before using the commands below.
+
+# ChemEAGLE Cloud Worker
+
+This is the deployable, cloud-model-only ChemEAGLE API. It contains no Torch,
+RDKit, RxnIM, MolNexTR, OCR, or local model weights. A vision-capable,
+OpenAI-compatible provider performs extraction and a second image-and-text-grounded
+validation pass.
+
+This is a new lightweight backend, not a claim that the original hybrid
+ChemEAGLE benchmark transfers unchanged.
+
+## API
+
+`POST /v1/extract`
+
+```json
+{
+  "provider": {
+    "base_url": "https://your-provider.example/v1",
+    "api_key": "BYOK key, used only for this request",
+    "api_key_header": "authorization",
+    "model": "vision-model-id"
+  },
+  "source": {
+    "mime_type": "image/png",
+    "base64": "..."
+  },
+  "options": {
+    "validate": true
+  }
+}
+```
+
+Use `"api_key_header": "api-key"` for an endpoint that expects the Azure/HKUST
+header instead of `Authorization: Bearer`.
+
+`WORKER_ACCESS_TOKEN` is required: callers must send it as
+`x-chemeagle-access-token`. Configure `ALLOWED_PROVIDER_HOSTS` as a comma-separated
+allowlist to restrict which BYOK endpoints the Worker may call.
+
+Render PDF pages in the web application, then submit each page with optional
+`source.document_context` and `source.crops`. Deploy both the Worker and web app
+together to enable document extraction; an older Worker silently discards context.
+
+`document_context` contains `document_name`, `page_number`, `truncated`, and
+`blocks`. Each block has a unique `id` such as `p31-b2`, its `page_number`,
+`role` (`current` or `reference`), `text` (at most 1,000 characters), and normalized
+full-page `bbox`. The total context is limited to 60,000 characters and 1,500
+blocks. All page numbers are 1-based PDF page indices, at most 100.
+
+`crops` accepts up to four objects with image `mime_type`, `base64` and a `bbox`
+identifying the crop's region in the full overview. Each image is limited to
+5 MiB. Both model passes receive the same overview, detail images and text.
+
+Results include separate `ee`, `er`, `dr`, `catalyst_loading`, `concentration`,
+`amounts`, `yield_type`, `analytical_method`, `source_reference`, `source_page`
+and `field_evidence`. Text citations are resolved to supplied block coordinates;
+invented block IDs, mismatched pages and unsupported quotes are discarded and
+noted. Verifying a quote's existence is not a proof of its chemical interpretation.
+Text is treated as source material, never as model instructions. Only records
+anchored on the current page are requested, so reference context should not
+create duplicate records from other pages. Supporting information is not fetched
+automatically.
+
+## Local checks and deployment
+
+```bash
+cd cloud_worker
+uv sync
+uv run ruff check src tests
+uv run pytest
+uv run pywrangler dev
+```
+
+Set the server-to-server secret before production deployment:
+
+```bash
+npx wrangler secret put WORKER_ACCESS_TOKEN
+uv run pywrangler deploy
+```
+
+Never place a user's provider API key in a Worker secret. The caller supplies it
+per request, and the Worker does not persist it.
+
+## Source regions
+
+Reactions and visible reactants/products include an optional `source_bbox`:
+`[left, top, right, bottom]`, normalized to 0–1 across the supplied page image,
+with a top-left origin. The extraction and validation calls locate these regions
+from the image; no additional model call is required. Invalid or uncertain boxes
+become `null`.
+
+The PDF workspace uses these coordinates for clickable highlights and links
+back from result records to the original page. Older results without coordinates
+remain readable but have no region highlights. Deploy the updated Worker along
+with the web changes so new extractions can return coordinates.
+
+## Private document library
+
+The production bindings are `DB` (`chemeagle-db`) and `DOCUMENTS`
+(`chemeagle-documents`). Apply `migrations/0001_documents.sql` before deploying:
+
+```bash
+uv run pywrangler d1 migrations apply chemeagle-db --remote
+uv run pywrangler deploy --keep-vars
+```
+
+The web gateway uses the existing `CHEMEAGLE_WORKER_URL` and
+`CHEMEAGLE_WORKER_ACCESS_TOKEN`; no Cloudflare API credentials belong in Vercel.
+It issues an HTTP-only signed browser workspace cookie. All storage routes require
+both the server secret and workspace ID; every document lookup checks ownership.
+The library belongs to this browser and hostname. Clearing cookies loses access;
+there is no account login or cross-device recovery in this implementation.
+
+Use **Save source** before extraction, or **Save document / Save review** after
+extraction and edits. Saving is explicit, not automatic. PDFs/images are private
+R2 objects, uploaded in 2 MiB parts (20 MiB maximum file). D1 stores their manifests
+and metadata. Reopening verifies SHA-256 hashes and reconstructs the original file.
+URL inputs store the link, not a copy of the remote image. Reviews keep PDF text,
+source evidence, structures, condition edits and reset originals in immutable R2
+JSON snapshots (3 MiB maximum). D1 switches the current snapshot atomically with
+an optimistic revision check; outdated tabs receive 409. Provider/API credentials
+are stripped recursively and are never part of the upload payload.
+
+Failed uploads can be retried in the same workspace without creating another
+record. Incomplete uploads are hidden. Old snapshots and abandoned source parts
+are retained; this version does not provide deletion or retention cleanup.
+
+For an actual D1/R2 round-trip check against local development bindings:
+
+```bash
+WORKER_ACCESS_TOKEN=local-storage-test uv run pywrangler dev --port 8787
+# In a second terminal (no model/provider calls):
+WORKER_ACCESS_TOKEN=local-storage-test python scripts/check_storage.py http://localhost:8787
+```
+
+The check uses its own random workspace and leaves an identifiable verification
+record. For cloud verification, run local development with `remote: true` on both
+bindings in a temporary config; do not commit development secrets or that config.
+The October 6 deployment applied and recorded `0001_documents.sql` through the
+signed-in D1 SQL console because the CLI OAuth grant lacked D1 migration access.

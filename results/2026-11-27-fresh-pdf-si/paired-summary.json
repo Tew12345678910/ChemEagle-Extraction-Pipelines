@@ -1,0 +1,564 @@
+{
+  "targeted-sol": {
+    "matched_families": [
+      "d5ra07245j",
+      "d5ra08010j",
+      "d5ra09500j"
+    ],
+    "all_families_scored": true,
+    "baseline": {
+      "observed_wall_seconds": 6938.199625249996,
+      "post_layout_seconds": 6838.948685334006,
+      "calls": 464,
+      "calls_failed": 0,
+      "calls_missing_token_usage": 0,
+      "reported_input_tokens": 1849913,
+      "reported_output_tokens": 148090,
+      "figure_errors": 3,
+      "article": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "supporting_information": {
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0,
+        "scoped_references": 24,
+        "yield_references": 24,
+        "graph_references": 0,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0
+      },
+      "article_geometry": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 15,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 58,
+        "exact_unique_yield_claims_in_scope": 15
+      },
+      "article_audited": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 58,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 64,
+        "exact_unique_yield_claims_in_scope": 58
+      }
+    },
+    "candidate": {
+      "observed_wall_seconds": 3038.1256903760077,
+      "post_layout_seconds": 2997.902489250002,
+      "calls": 188,
+      "calls_failed": 0,
+      "calls_missing_token_usage": 0,
+      "reported_input_tokens": 325355,
+      "reported_output_tokens": 98910,
+      "figure_errors": 0,
+      "article": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "supporting_information": {
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0,
+        "scoped_references": 24,
+        "yield_references": 24,
+        "graph_references": 0,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0
+      },
+      "article_geometry": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 125,
+        "graph_exact": 44,
+        "yield_and_graph_exact": 44,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 125,
+        "exact_unique_yield_claims_in_scope": 125
+      },
+      "article_audited": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 125,
+        "graph_exact": 44,
+        "yield_and_graph_exact": 44,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 125,
+        "exact_unique_yield_claims_in_scope": 125
+      }
+    }
+  },
+  "targeted-luna": {
+    "matched_families": [
+      "d5ra07245j",
+      "d5ra08010j",
+      "d5ra09500j"
+    ],
+    "all_families_scored": true,
+    "baseline": {
+      "observed_wall_seconds": 6938.199625249996,
+      "post_layout_seconds": 6838.948685334006,
+      "calls": 464,
+      "calls_failed": 0,
+      "calls_missing_token_usage": 0,
+      "reported_input_tokens": 1849913,
+      "reported_output_tokens": 148090,
+      "figure_errors": 3,
+      "article": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "supporting_information": {
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0,
+        "scoped_references": 24,
+        "yield_references": 24,
+        "graph_references": 0,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0
+      },
+      "article_geometry": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 15,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 58,
+        "exact_unique_yield_claims_in_scope": 15
+      },
+      "article_audited": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 58,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 64,
+        "exact_unique_yield_claims_in_scope": 58
+      }
+    },
+    "candidate": {
+      "observed_wall_seconds": 1908.1049392080022,
+      "post_layout_seconds": 1816.873483835021,
+      "calls": 188,
+      "calls_failed": 0,
+      "calls_missing_token_usage": 0,
+      "reported_input_tokens": 327019,
+      "reported_output_tokens": 79035,
+      "figure_errors": 1,
+      "article": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "supporting_information": {
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0,
+        "scoped_references": 24,
+        "yield_references": 24,
+        "graph_references": 0,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0
+      },
+      "article_geometry": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 118,
+        "graph_exact": 21,
+        "yield_and_graph_exact": 21,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 125,
+        "exact_unique_yield_claims_in_scope": 118
+      },
+      "article_audited": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 118,
+        "graph_exact": 21,
+        "yield_and_graph_exact": 21,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 125,
+        "exact_unique_yield_claims_in_scope": 118
+      }
+    }
+  },
+  "targeted-luna-56": {
+    "matched_families": [
+      "d5ra07245j",
+      "d5ra08010j",
+      "d5ra09500j"
+    ],
+    "all_families_scored": true,
+    "baseline": {
+      "observed_wall_seconds": 6938.199625249996,
+      "post_layout_seconds": 6838.948685334006,
+      "calls": 464,
+      "calls_failed": 0,
+      "calls_missing_token_usage": 0,
+      "reported_input_tokens": 1849913,
+      "reported_output_tokens": 148090,
+      "figure_errors": 3,
+      "article": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "supporting_information": {
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0,
+        "scoped_references": 24,
+        "yield_references": 24,
+        "graph_references": 0,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0
+      },
+      "article_geometry": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 15,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 58,
+        "exact_unique_yield_claims_in_scope": 15
+      },
+      "article_audited": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 58,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 64,
+        "exact_unique_yield_claims_in_scope": 58
+      }
+    },
+    "candidate": {
+      "observed_wall_seconds": 2183.8848660399817,
+      "post_layout_seconds": 2125.0536282069515,
+      "calls": 188,
+      "calls_failed": 0,
+      "calls_missing_token_usage": 0,
+      "reported_input_tokens": 325606,
+      "reported_output_tokens": 97464,
+      "figure_errors": 1,
+      "article": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "supporting_information": {
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0,
+        "scoped_references": 24,
+        "yield_references": 24,
+        "graph_references": 0,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0
+      },
+      "article_geometry": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 98,
+        "graph_exact": 21,
+        "yield_and_graph_exact": 21,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 104,
+        "exact_unique_yield_claims_in_scope": 98
+      },
+      "article_audited": {
+        "scoped_references": 127,
+        "yield_references": 125,
+        "graph_references": 44,
+        "yield_exact": 98,
+        "graph_exact": 21,
+        "yield_and_graph_exact": 21,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 104,
+        "exact_unique_yield_claims_in_scope": 98
+      }
+    }
+  },
+  "targeted-sol-screened": {
+    "matched_families": [
+      "d5ra07245j"
+    ],
+    "all_families_scored": false,
+    "baseline": {
+      "observed_wall_seconds": 2216.6417420829966,
+      "post_layout_seconds": 2204.558135375002,
+      "calls": 123,
+      "calls_failed": 0,
+      "calls_missing_token_usage": 0,
+      "reported_input_tokens": 361615,
+      "reported_output_tokens": 42326,
+      "figure_errors": 2,
+      "article": {
+        "scoped_references": 36,
+        "yield_references": 34,
+        "graph_references": 23,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "supporting_information": {
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "article_geometry": {
+        "scoped_references": 36,
+        "yield_references": 34,
+        "graph_references": 23,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 10,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "article_audited": {
+        "scoped_references": 36,
+        "yield_references": 34,
+        "graph_references": 23,
+        "yield_exact": 11,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 11,
+        "exact_unique_yield_claims_in_scope": 11
+      }
+    },
+    "candidate": {
+      "observed_wall_seconds": 1113.3588640410017,
+      "post_layout_seconds": 1106.2116727079992,
+      "calls": 22,
+      "calls_failed": 0,
+      "calls_missing_token_usage": 0,
+      "reported_input_tokens": 38134,
+      "reported_output_tokens": 26025,
+      "figure_errors": 0,
+      "article": {
+        "scoped_references": 36,
+        "yield_references": 34,
+        "graph_references": 23,
+        "yield_exact": 34,
+        "graph_exact": 23,
+        "yield_and_graph_exact": 23,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 34,
+        "exact_unique_yield_claims_in_scope": 34
+      },
+      "supporting_information": {
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "article_geometry": {
+        "scoped_references": 36,
+        "yield_references": 34,
+        "graph_references": 23,
+        "yield_exact": 34,
+        "graph_exact": 23,
+        "yield_and_graph_exact": 23,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 34,
+        "exact_unique_yield_claims_in_scope": 34
+      },
+      "article_audited": {
+        "scoped_references": 36,
+        "yield_references": 34,
+        "graph_references": 23,
+        "yield_exact": 34,
+        "graph_exact": 23,
+        "yield_and_graph_exact": 23,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 34,
+        "exact_unique_yield_claims_in_scope": 34
+      }
+    }
+  },
+  "optimized-sol": {
+    "matched_families": [
+      "d5ra09500j"
+    ],
+    "all_families_scored": false,
+    "baseline": {
+      "observed_wall_seconds": 3241.750034041994,
+      "post_layout_seconds": 3193.0034585839894,
+      "calls": 278,
+      "calls_failed": 0,
+      "calls_missing_token_usage": 0,
+      "reported_input_tokens": 1278523,
+      "reported_output_tokens": 61718,
+      "figure_errors": 1,
+      "article": {
+        "scoped_references": 33,
+        "yield_references": 33,
+        "graph_references": 0,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "supporting_information": {
+        "scoped_references": 24,
+        "yield_references": 24,
+        "graph_references": 0,
+        "yield_exact": 0,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 0,
+        "exact_unique_yield_claims_in_scope": 0
+      },
+      "article_geometry": {
+        "scoped_references": 33,
+        "yield_references": 33,
+        "graph_references": 0,
+        "yield_exact": 15,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 15,
+        "exact_unique_yield_claims_in_scope": 15
+      },
+      "article_audited": {
+        "scoped_references": 33,
+        "yield_references": 33,
+        "graph_references": 0,
+        "yield_exact": 15,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 15,
+        "exact_unique_yield_claims_in_scope": 15
+      }
+    },
+    "candidate": {
+      "observed_wall_seconds": 966.673570125,
+      "post_layout_seconds": 923.1967992920108,
+      "calls": 97,
+      "calls_failed": 0,
+      "calls_missing_token_usage": 0,
+      "reported_input_tokens": 166235,
+      "reported_output_tokens": 35944,
+      "figure_errors": 0,
+      "article": {
+        "scoped_references": 33,
+        "yield_references": 33,
+        "graph_references": 0,
+        "yield_exact": 33,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 33,
+        "exact_unique_yield_claims_in_scope": 33
+      },
+      "supporting_information": {
+        "scoped_references": 24,
+        "yield_references": 24,
+        "graph_references": 0,
+        "yield_exact": 24,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 24,
+        "exact_unique_yield_claims_in_scope": 24
+      },
+      "article_geometry": {
+        "scoped_references": 33,
+        "yield_references": 33,
+        "graph_references": 0,
+        "yield_exact": 33,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 33,
+        "exact_unique_yield_claims_in_scope": 33
+      },
+      "article_audited": {
+        "scoped_references": 33,
+        "yield_references": 33,
+        "graph_references": 0,
+        "yield_exact": 33,
+        "graph_exact": 0,
+        "yield_and_graph_exact": 0,
+        "claim_on_unreported_row": 0,
+        "unique_yield_claims_in_scope": 33,
+        "exact_unique_yield_claims_in_scope": 33
+      }
+    }
+  }
+}
