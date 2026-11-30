@@ -2,6 +2,7 @@ import json
 from threading import Barrier, Event
 from types import SimpleNamespace
 
+import httpx
 from openai import APIError
 
 from benchmarks.full_pipeline.score_fresh_pdf import geometry_regions, predictions, score
@@ -243,7 +244,7 @@ def test_cascade_retries_a_disconnected_stream_and_keeps_other_api_errors_termin
     def extract(figure, *args, repair=False, **kwargs):
         attempts.append((figure["figure_id"], repair))
         if not repair:
-            raise APIError(figure["message"], request=None, body=None)
+            raise APIError(figure["message"], request=httpx.Request("POST", "https://example.test/v1"), body=None)
         return {"figure_id": figure["figure_id"], "status": "ok"}
 
     monkeypatch.setattr("pdf_targeted.run_targeted_figure", extract)
